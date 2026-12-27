@@ -48,6 +48,7 @@ select = [
     "RUF",
     "SIM",
     "T20",   # no print
+    "TC003", # standard library imports only a type needs
     "TRY",   # exception anti-patterns
     "UP",    # pyupgrade
     "W",
@@ -71,6 +72,7 @@ ignore = [
     "PLR0917",
     "PLR2004",
     "SLF001",
+    "TC003",
 ]
 
 [tool.ruff.lint.mccabe]

@@ -6,7 +6,7 @@ import asyncio
 from dataclasses import dataclass
 import logging
 import time
-from typing import Any, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.bluetooth import (
     BluetoothChange,

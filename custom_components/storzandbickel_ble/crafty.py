@@ -14,7 +14,7 @@ from datetime import timedelta
 import logging
 import struct
 import time
-from typing import ClassVar, TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 from .ble_device import (
     DEVICE_INFO_INTERVAL,
