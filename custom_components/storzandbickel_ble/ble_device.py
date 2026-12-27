@@ -68,6 +68,10 @@ DEVICE_INFO_INTERVAL = 600.0
 SETTING_READS = 3
 SETTING_RETRY_DELAY = 0.5
 
+# How far below the target, in Celsius, the block may read and still count as
+# there. It holds within about a degree.
+REACHED_TOLERANCE = 1.0
+
 
 class ConnectionFailure(StrEnum):
     """Why the device could not be reached.
@@ -278,6 +282,21 @@ def _serves(client: BleakClientWithServiceCache, uuid: str) -> bool:
     except BleakError:
         # Service discovery never completed: nothing is resolvable.
         return False
+
+
+def _acknowledges(client: BleakClientWithServiceCache, uuid: str) -> bool:
+    """Return whether to ask the device to acknowledge a write.
+
+    Always, unless the characteristic says it only takes writes without one,
+    where asking would make the write fail. Anything less clear is asked: some
+    devices list their properties wrong.
+    """
+    char = client.services.get_characteristic(uuid)
+    return (
+        char is None
+        or "write" in char.properties
+        or "write-without-response" not in char.properties
+    )
 
 
 def _missing_characteristics(
@@ -802,7 +821,9 @@ class StorzBickelDevice:
         """Write a characteristic on the current link."""
         client = self._require_client()
         try:
-            await client.write_gatt_char(uuid, data, response=True)
+            await client.write_gatt_char(
+                uuid, data, response=_acknowledges(client, uuid)
+            )
         except (BleakError, TimeoutError) as err:
             raise DeviceConnectionError(
                 f"Write to {uuid} failed: {err}", ConnectionFailure.WRITE_FAILED
