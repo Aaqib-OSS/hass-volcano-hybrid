@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
-from datetime import datetime
 from typing import TYPE_CHECKING
 
 from homeassistant.core import CALLBACK_TYPE, callback
@@ -13,6 +11,9 @@ from homeassistant.helpers.event import async_call_later
 from .const import DOMAIN, HEATER_BLIP, LINK_BLIP
 
 if TYPE_CHECKING:
+    import asyncio
+    from datetime import datetime
+
     from .coordinator import StorzBickelCoordinator
 
 # How far below the target the block may read and still count as reached. The

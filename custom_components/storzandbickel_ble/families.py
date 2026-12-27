@@ -7,13 +7,16 @@ not been run against real hardware by this project; they are experimental.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
 from enum import StrEnum
+from typing import TYPE_CHECKING
 
 from .ble_device import StorzBickelDevice
 from .crafty import CRAFTY_SERVICE, CraftyDevice
 from .qvap import QVAP_SERVICE, VeazyDevice, VentyDevice
 from .volcano import VolcanoHybrid
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 
 class Family(StrEnum):
