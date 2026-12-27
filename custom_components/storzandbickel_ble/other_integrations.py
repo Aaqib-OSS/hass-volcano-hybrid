@@ -15,9 +15,10 @@ creates its own.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass
 import logging
+from typing import TYPE_CHECKING
 
 from homeassistant.config_entries import SOURCE_IMPORT, ConfigEntry, ConfigEntryState
 from homeassistant.const import CONF_ADDRESS
@@ -31,6 +32,9 @@ from homeassistant.helpers import (
 from .const import CONF_MODEL, DOMAIN, ISSUE_MIGRATE_FROM_OTHER, LEGACY_DOMAIN
 from .families import Family
 from .migration import is_own_legacy_entry, legacy_address, move_registry_rows
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 _LOGGER = logging.getLogger(__name__)
 

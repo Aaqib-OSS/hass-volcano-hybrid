@@ -9,13 +9,12 @@ sleeps: Bluetooth goes off when it is idle.
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import timedelta
 import logging
 import struct
 import time
-from typing import ClassVar
+from typing import ClassVar, TYPE_CHECKING
 
 from .ble_device import (
     DEVICE_INFO_INTERVAL,
@@ -31,6 +30,9 @@ from .ble_device import (
 )
 from .const import PORTABLE_MAX_TEMP
 from .firmware import parse_firmware_version
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 _LOGGER = logging.getLogger(__name__)
 

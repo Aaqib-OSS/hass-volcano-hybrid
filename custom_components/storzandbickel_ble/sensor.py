@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime
-from typing import Any
+from typing import Any, TYPE_CHECKING
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -52,6 +50,10 @@ from .volcano import (
     FAULT_CODES,
     VolcanoState,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+    from datetime import datetime
 
 # The coordinator owns every read, and writes are already serialized by the
 # single GATT lock in ble_device.py, so Home Assistant does not need to throttle.

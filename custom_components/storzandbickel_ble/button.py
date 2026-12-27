@@ -7,8 +7,8 @@ reconnect can go through whichever adapter or proxy now hears it best.
 
 from __future__ import annotations
 
-from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from homeassistant.components.button import (
     ButtonDeviceClass,
@@ -27,6 +27,9 @@ from .entity import (
     findable,
 )
 from .families import ALL_FAMILIES, PORTABLE
+
+if TYPE_CHECKING:
+    from collections.abc import Awaitable, Callable
 
 # The coordinator serializes everything these do, so no throttling is needed.
 PARALLEL_UPDATES = 0
