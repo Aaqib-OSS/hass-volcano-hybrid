@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.number import (
     NumberDeviceClass,
@@ -39,6 +38,9 @@ from .entity import (
 )
 from .families import ALL_FAMILIES, PORTABLE, QVAP, Family
 from .qvap import QvapDevice
+
+if TYPE_CHECKING:
+    from collections.abc import Awaitable, Callable
 
 # The coordinator owns every read, and writes are already serialized by the
 # single GATT lock in ble_device.py, so Home Assistant does not need to throttle.

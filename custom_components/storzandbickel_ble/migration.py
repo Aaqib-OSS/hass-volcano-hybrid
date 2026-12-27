@@ -11,9 +11,8 @@ aliases and voice exposure.
 
 from __future__ import annotations
 
-from collections.abc import Callable
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.config_entries import (
     SOURCE_IMPORT,
@@ -37,6 +36,9 @@ from .const import (
     ISSUE_LEGACY_INSTALLED,
     LEGACY_DOMAIN,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 _LOGGER = logging.getLogger(__name__)
 

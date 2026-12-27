@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from homeassistant.helpers.device_registry import (
     CONNECTION_BLUETOOTH,
@@ -20,6 +20,9 @@ from .crafty import CraftyState
 from .families import FAMILY_NAMES, VOLCANO_ONLY, Family
 from .qvap import QvapState
 from .volcano import VolcanoState
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable
 
 
 def hardware_version(state: DeviceState) -> str | None:

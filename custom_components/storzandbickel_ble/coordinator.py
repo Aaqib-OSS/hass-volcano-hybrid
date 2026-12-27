@@ -3,12 +3,10 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Coroutine
 from dataclasses import dataclass
-from datetime import datetime, timedelta
 import logging
 import time
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.bluetooth import (
     BluetoothChange,
@@ -54,6 +52,10 @@ from .families import Family
 from .heat_wait import WAIT_DISCONNECTED, WAIT_HEATER_OFF, HeatWait
 from .qvap import QvapDevice
 from .volcano import VolcanoHybrid, VolcanoState
+
+if TYPE_CHECKING:
+    from collections.abc import Coroutine
+    from datetime import datetime, timedelta
 
 _LOGGER = logging.getLogger(__name__)
 

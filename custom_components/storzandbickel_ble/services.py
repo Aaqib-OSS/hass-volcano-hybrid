@@ -10,8 +10,7 @@ not happen.
 
 from __future__ import annotations
 
-from collections.abc import Awaitable, Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.climate.const import DOMAIN as CLIMATE_DOMAIN
 from homeassistant.config_entries import ConfigEntryState
@@ -45,6 +44,9 @@ from .heat_wait import (
     WAIT_TARGET_CHANGED,
     WAIT_TIMEOUT,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Awaitable, Callable
 
 SERVICE_SET_TEMPERATURE = "set_temperature"
 SERVICE_HEAT_TO = "heat_to"
